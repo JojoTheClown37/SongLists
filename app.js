@@ -1,22 +1,6 @@
 (function () {
   const main = document.getElementById("main");
 
-  function parseDay(iso) {
-    const [year, month, day] = String(iso || "").split("-").map(Number);
-    if (!year || !month || !day) return null;
-    return new Date(year, month - 1, day);
-  }
-
-  function formatDay(iso) {
-    const date = parseDay(iso);
-    if (!date) return "";
-    return date.toLocaleDateString("en-US", {
-      month: "long",
-      day: "numeric",
-      year: "numeric"
-    });
-  }
-
   function songCount(n) {
     if (n === 0) return "No songs yet";
     if (n === 1) return "1 song";
@@ -92,23 +76,25 @@
   }
 
   function renderPlaylist(playlist) {
-    const section = el("section", "playlist-block");
+    const section = el("section", "playlist-block theme-" + playlist.id);
     section.id = anchorOf(playlist);
-    section.append(el("p", "meta", formatDay(playlist.date)));
-    section.append(el("h2", null, playlist.title));
-    section.append(el("p", "meta", songCount(playlist.entries.length)));
+    const inner = el("div", "playlist-inner");
+    inner.append(el("h2", null, playlist.title));
+    inner.append(el("p", "meta", songCount(playlist.entries.length)));
     const links = renderLinks(playlist);
-    if (links) section.append(links);
+    if (links) inner.append(links);
 
     const ranked = entriesNewestFirst(playlist.entries);
     if (ranked.length === 0) {
-      section.append(el("p", "empty", "Songs will show here, newest first."));
+      inner.append(el("p", "empty", "Songs will show here, newest first."));
+      section.append(inner);
       return section;
     }
 
     const list = el("ol", "list");
     for (const item of ranked) list.append(renderEntry(item.entry, item.number));
-    section.append(list);
+    inner.append(list);
+    section.append(inner);
     return section;
   }
 

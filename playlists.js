@@ -164,11 +164,13 @@ window.PLAYLISTS = [
       {
         "song": "n/A",
         "artist": "Bring me the Horizon",
+        "cover": "https://cdn-images.dzcdn.net/images/cover/2eeb0c78e835db405d700a46aad90f4c/500x500-000000-80-0-0.jpg",
         "line": ", make love to a chainsaw. Wrap my drop-top 'round a lamp post- Not sure I'll be coming back this time"
       },
       {
         "song": "It's Almost Halloween",
         "artist": "Panic! At the Disco",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/c/ce/Panic%21_at_the_Disco_-_It%27s_Almost_Halloween_-_Fueled_by_Ramen_Soundcloud_cover_art.jpg",
         "line": "Everybody scream. There's a devil in the corner in candy apple red, dressed up like a fire burning through my head."
       },
       {

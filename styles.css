@@ -12,6 +12,7 @@ html { background: var(--paper); }
 
 body {
   margin: 0;
+  overflow-x: hidden;
   color: var(--ink);
   background: var(--paper);
   font-family: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
@@ -20,12 +21,15 @@ body {
 }
 
 .wrap {
-  max-width: 38rem;
   margin: 0 auto;
-  padding: 3.25rem 1.25rem 5rem;
+  padding: 2.5rem 0 0;
 }
 
-.mast { margin-bottom: 2rem; }
+.mast {
+  max-width: 38rem;
+  margin: 0 auto 1.5rem;
+  padding: 0 1.25rem;
+}
 
 .mark {
   color: inherit;
@@ -39,16 +43,75 @@ body {
 h1, h2, h3 { font-weight: 500; }
 
 .playlist-block {
-  scroll-margin-top: 1.5rem;
+  scroll-margin-top: 0;
+  padding: 2.4rem 1.25rem 2.8rem;
 }
 
-.playlist-block + .playlist-block { margin-top: 3rem; }
+.playlist-inner {
+  max-width: 38rem;
+  margin: 0 auto;
+}
 
 .playlist-block h2 {
-  margin: 0.15rem 0 0;
+  margin: 0;
   font-size: 2rem;
   letter-spacing: -0.02em;
 }
+
+.theme-october {
+  background:
+    radial-gradient(ellipse at top left, rgba(232, 112, 42, 0.32), transparent 52%),
+    radial-gradient(ellipse at bottom right, rgba(110, 48, 150, 0.45), transparent 48%),
+    #120e16;
+  color: #f6ecdf;
+}
+
+.theme-october .meta,
+.theme-october .artist,
+.theme-october .num { color: #e7b089; }
+
+.theme-october .line { color: #f4e4d6; }
+
+.theme-october .entry { border-top-color: rgba(232, 140, 70, 0.32); }
+
+.theme-october .links a { color: #f0a05a; }
+
+.theme-october .cover-missing { background: #3a2844; }
+
+.theme-december {
+  background:
+    radial-gradient(ellipse at top right, rgba(186, 42, 52, 0.18), transparent 46%),
+    radial-gradient(ellipse at bottom left, rgba(42, 140, 112, 0.22), transparent 50%),
+    #e5f4f6;
+  color: #1a2428;
+}
+
+.theme-december .meta,
+.theme-december .artist { color: #3d6b62; }
+
+.theme-december .num { color: #a33b3b; }
+
+.theme-december .line { color: #1c3330; }
+
+.theme-december .entry { border-top-color: rgba(46, 120, 100, 0.28); }
+
+.theme-december .links a { color: #9d2f36; }
+
+.theme-february {
+  background:
+    radial-gradient(ellipse at top left, rgba(255, 176, 204, 0.75), transparent 52%),
+    radial-gradient(ellipse at bottom right, rgba(196, 72, 130, 0.28), transparent 48%),
+    #fde8f0;
+  color: #3a2030;
+}
+
+.theme-february .meta,
+.theme-february .artist { color: #a85a78; }
+
+.theme-february .num,
+.theme-february .links a { color: #c43b6e; }
+
+.theme-february .entry { border-top-color: rgba(196, 90, 130, 0.3); }
 
 .meta {
   margin: 0.35rem 0 0;
