@@ -23,6 +23,10 @@
     return n + " songs";
   }
 
+  function anchorOf(playlist) {
+    return playlist.anchor || playlist.id;
+  }
+
   function playlistsNewestFirst() {
     return window.PLAYLISTS.map((playlist, index) => ({ playlist, index }))
       .sort((a, b) => {
@@ -34,15 +38,22 @@
   }
 
   function entriesNewestFirst(entries) {
-    return entries.map((entry, index) => ({ entry, index }))
-      .sort((a, b) => b.index - a.index)
-      .map((item) => item.entry);
+    return entries.map((entry, index) => ({ entry, number: index + 1 }))
+      .sort((a, b) => b.number - a.number);
   }
 
-  function renderEntry(entry) {
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+
+  function renderEntry(entry, number) {
     const item = el("li", "entry");
+    item.append(el("span", "num", String(number)));
     const text = el("div", "entry-text");
-    text.append(el("h2", null, entry.song || "Untitled"));
+    text.append(el("h3", null, entry.song || "Untitled"));
     if (entry.artist) text.append(el("p", "artist", entry.artist));
     if (entry.cover) {
       const img = document.createElement("img");
@@ -64,87 +75,61 @@
     return item;
   }
 
-  function el(tag, className, text) {
-    const node = document.createElement(tag);
-    if (className) node.className = className;
-    if (text != null) node.textContent = text;
-    return node;
+  function renderLinks(playlist) {
+    if (!playlist.links || !playlist.links.length) return null;
+    const links = el("p", "links");
+    playlist.links.forEach((link, index) => {
+      if (index) links.append(document.createTextNode(" · "));
+      const anchor = document.createElement("a");
+      anchor.href = link.url;
+      anchor.textContent = link.label;
+      anchor.target = "_blank";
+      anchor.rel = "noopener noreferrer";
+      links.append(anchor);
+    });
+    return links;
   }
 
-  function renderIndex() {
-    document.title = "Playlists";
-    main.replaceChildren();
-    const heading = el("h1", null, "Playlists");
-    heading.hidden = true;
-    main.append(heading);
+  function renderPlaylist(playlist) {
+    const section = el("section", "playlist-block");
+    section.id = anchorOf(playlist);
+    section.append(el("p", "meta", formatDay(playlist.date)));
+    section.append(el("h2", null, playlist.title));
+    section.append(el("p", "meta", songCount(playlist.entries.length)));
+    const links = renderLinks(playlist);
+    if (links) section.append(links);
 
-    const list = el("ul", "list");
-    for (const playlist of playlistsNewestFirst()) {
-      const item = el("li", "playlist");
-      const link = document.createElement("a");
-      link.href = "#/" + encodeURIComponent(playlist.id);
-      const when = el("p", "meta", formatDay(playlist.date));
-      const title = el("h2", null, playlist.title);
-      const count = el("p", "meta", songCount(playlist.entries.length));
-      link.append(when, title, count);
-      item.append(link);
-      list.append(item);
-    }
-    main.append(list);
-  }
-
-  function renderPlaylist(id) {
-    const playlist = window.PLAYLISTS.find((item) => item.id === id);
-    main.replaceChildren();
-    const back = el("a", "back", "All playlists");
-    back.href = "#/";
-    main.append(back);
-
-    if (!playlist) {
-      document.title = "Not found";
-      const missing = el("section", "missing");
-      missing.append(el("h1", null, "That playlist isn't here"));
-      main.append(missing);
-      return;
-    }
-
-    document.title = playlist.title;
-    const header = document.createElement("header");
-    header.append(el("p", "meta", formatDay(playlist.date)));
-    header.append(el("h1", null, playlist.title));
-    header.append(el("p", "meta", songCount(playlist.entries.length)));
-    if (playlist.links && playlist.links.length) {
-      const links = el("p", "links");
-      playlist.links.forEach((link, index) => {
-        if (index) links.append(document.createTextNode(" · "));
-        const anchor = document.createElement("a");
-        anchor.href = link.url;
-        anchor.textContent = link.label;
-        anchor.target = "_blank";
-        anchor.rel = "noopener noreferrer";
-        links.append(anchor);
-      });
-      header.append(links);
-    }
-    main.append(header);
-
-    const entries = entriesNewestFirst(playlist.entries);
-    if (entries.length === 0) {
-      main.append(el("p", "empty", "Songs will show here, newest first."));
-      return;
+    const ranked = entriesNewestFirst(playlist.entries);
+    if (ranked.length === 0) {
+      section.append(el("p", "empty", "Songs will show here, newest first."));
+      return section;
     }
 
     const list = el("ol", "list");
-    for (const entry of entries) list.append(renderEntry(entry));
-    main.append(list);
+    for (const item of ranked) list.append(renderEntry(item.entry, item.number));
+    section.append(list);
+    return section;
   }
 
   function render() {
-    const id = decodeURIComponent(location.hash.replace(/^#\/?/, ""));
-    if (!id) renderIndex();
-    else renderPlaylist(id);
+    document.title = "Playlists";
+    main.replaceChildren();
+    for (const playlist of playlistsNewestFirst()) {
+      main.append(renderPlaylist(playlist));
+    }
   }
 
-  window.addEventListener("hashchange", render);
+  function scrollToHash() {
+    const raw = decodeURIComponent(location.hash.replace(/^#\/?/, ""));
+    if (!raw) return;
+    const playlist = window.PLAYLISTS.find((item) => item.id === raw || anchorOf(item) === raw);
+    const id = playlist ? anchorOf(playlist) : raw;
+    if (location.hash !== "#" + id) history.replaceState(null, "", "#" + id);
+    const target = document.getElementById(id);
+    if (target) target.scrollIntoView();
+  }
+
   render();
+  scrollToHash();
+  window.addEventListener("hashchange", scrollToHash);
 })();

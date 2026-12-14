@@ -3,6 +3,7 @@
 window.PLAYLISTS = [
   {
     "id": "october",
+    "anchor": "rocktober",
     "title": "Rocktober 2026",
     "date": "2026-10-01",
     "links": [

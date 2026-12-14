@@ -36,21 +36,17 @@ body {
   text-decoration: none;
 }
 
-.back {
-  display: inline-block;
-  margin-bottom: 1.5rem;
-  color: var(--faint);
-  font-family: "Segoe UI", sans-serif;
-  font-size: 0.85rem;
-  text-decoration: none;
+h1, h2, h3 { font-weight: 500; }
+
+.playlist-block {
+  scroll-margin-top: 1.5rem;
 }
 
-.back:hover { color: var(--accent); }
+.playlist-block + .playlist-block { margin-top: 3rem; }
 
-h1 {
+.playlist-block h2 {
   margin: 0.15rem 0 0;
-  font-size: 2.4rem;
-  font-weight: 500;
+  font-size: 2rem;
   letter-spacing: -0.02em;
 }
 
@@ -62,33 +58,24 @@ h1 {
   letter-spacing: 0.03em;
 }
 
-.list { margin: 0; padding: 0; list-style: none; }
-
-.playlist {
-  border-top: 1px solid var(--rule);
-}
-
-.playlist a {
-  display: block;
-  padding: 1.35rem 0 1.45rem;
-  color: inherit;
-  text-decoration: none;
-}
-
-.playlist h2 {
-  margin: 0.15rem 0 0;
-  font-size: 1.85rem;
-  font-weight: 500;
-}
-
-.playlist a:hover h2 { color: var(--accent); }
+.list { margin: 0.4rem 0 0; padding: 0; list-style: none; }
 
 .entry {
   display: flex;
-  gap: 0.9rem;
+  gap: 0.85rem;
   align-items: center;
   padding: 0.8rem 0;
   border-top: 1px solid var(--rule);
+}
+
+.num {
+  width: 1.6rem;
+  flex: none;
+  color: var(--faint);
+  font-family: "Segoe UI", sans-serif;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
 }
 
 .cover {
@@ -103,10 +90,9 @@ h1 {
 
 .entry-text { min-width: 0; }
 
-.entry h2 {
+.entry h3 {
   margin: 0;
   font-size: 1.2rem;
-  font-weight: 500;
 }
 
 .artist {
