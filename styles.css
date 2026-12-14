@@ -63,14 +63,15 @@ h1, h2, h3 { font-weight: 500; }
 .entry {
   display: flex;
   gap: 0.85rem;
-  align-items: center;
-  padding: 0.8rem 0;
+  align-items: flex-start;
+  padding: 0.9rem 0;
   border-top: 1px solid var(--rule);
 }
 
 .num {
   width: 1.6rem;
   flex: none;
+  padding-top: 0.35rem;
   color: var(--faint);
   font-family: "Segoe UI", sans-serif;
   font-size: 0.85rem;
@@ -98,6 +99,13 @@ h1, h2, h3 { font-weight: 500; }
 .artist {
   margin: 0.15rem 0 0;
   color: var(--faint);
+}
+
+.line {
+  margin: 0.4rem 0 0;
+  font-size: 1rem;
+  font-style: italic;
+  line-height: 1.4;
 }
 
 .links {

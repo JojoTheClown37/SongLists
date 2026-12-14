@@ -55,6 +55,7 @@
     const text = el("div", "entry-text");
     text.append(el("h3", null, entry.song || "Untitled"));
     if (entry.artist) text.append(el("p", "artist", entry.artist));
+    if (entry.line) text.append(el("p", "line", entry.line));
     if (entry.cover) {
       const img = document.createElement("img");
       img.className = "cover";
