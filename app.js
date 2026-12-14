@@ -39,6 +39,31 @@
       .map((item) => item.entry);
   }
 
+  function renderEntry(entry) {
+    const item = el("li", "entry");
+    const text = el("div", "entry-text");
+    text.append(el("h2", null, entry.song || "Untitled"));
+    if (entry.artist) text.append(el("p", "artist", entry.artist));
+    if (entry.cover) {
+      const img = document.createElement("img");
+      img.className = "cover";
+      img.src = entry.cover;
+      img.alt = "";
+      img.width = 72;
+      img.height = 72;
+      img.decoding = "async";
+      img.loading = "lazy";
+      img.addEventListener("error", () => {
+        img.replaceWith(el("div", "cover cover-missing"));
+      });
+      item.append(img);
+    } else {
+      item.append(el("div", "cover cover-missing"));
+    }
+    item.append(text);
+    return item;
+  }
+
   function el(tag, className, text) {
     const node = document.createElement(tag);
     if (className) node.className = className;
@@ -110,12 +135,7 @@
     }
 
     const list = el("ol", "list");
-    for (const entry of entries) {
-      const item = el("li", "entry");
-      item.append(el("h2", null, entry.song || "Untitled"));
-      if (entry.artist) item.append(el("p", "artist", entry.artist));
-      list.append(item);
-    }
+    for (const entry of entries) list.append(renderEntry(entry));
     main.append(list);
   }
 
