@@ -99,6 +99,14 @@ h1 {
   color: var(--faint);
 }
 
+.links {
+  margin: 0.85rem 0 0;
+  font-family: "Segoe UI", sans-serif;
+  font-size: 0.85rem;
+}
+
+.links a { color: var(--accent); }
+
 .empty {
   margin: 1.5rem 0 0;
   color: var(--faint);

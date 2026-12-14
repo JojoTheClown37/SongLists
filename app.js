@@ -88,6 +88,19 @@
     header.append(el("p", "meta", formatDay(playlist.date)));
     header.append(el("h1", null, playlist.title));
     header.append(el("p", "meta", songCount(playlist.entries.length)));
+    if (playlist.links && playlist.links.length) {
+      const links = el("p", "links");
+      playlist.links.forEach((link, index) => {
+        if (index) links.append(document.createTextNode(" · "));
+        const anchor = document.createElement("a");
+        anchor.href = link.url;
+        anchor.textContent = link.label;
+        anchor.target = "_blank";
+        anchor.rel = "noopener noreferrer";
+        links.append(anchor);
+      });
+      header.append(links);
+    }
     main.append(header);
 
     const entries = entriesNewestFirst(playlist.entries);
