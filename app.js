@@ -12,6 +12,18 @@
     return playlist.anchor || playlist.id;
   }
 
+  function yearOf(playlist) {
+    const match = String(playlist.date || "").match(/^(\d{4})/);
+    return match ? match[1] : "";
+  }
+
+  function monthLabel(playlist) {
+    const year = yearOf(playlist);
+    const title = playlist.title || playlist.id;
+    if (year && title.endsWith(" " + year)) return title.slice(0, -(year.length + 1));
+    return title;
+  }
+
   function playlistsNewestFirst() {
     return window.PLAYLISTS.map((playlist, index) => ({ playlist, index }))
       .sort((a, b) => {
@@ -99,12 +111,51 @@
     return section;
   }
 
+  let sectionObserver;
+
+  function renderJump(playlists) {
+    const nav = document.getElementById("jump");
+    nav.replaceChildren();
+    nav.hidden = playlists.length === 0;
+    let year = "";
+    for (const playlist of playlists) {
+      const playlistYear = yearOf(playlist);
+      if (playlistYear && playlistYear !== year) {
+        year = playlistYear;
+        nav.append(el("p", "jump-year", year));
+      }
+      const link = document.createElement("a");
+      link.href = "#" + anchorOf(playlist);
+      link.textContent = monthLabel(playlist);
+      nav.append(link);
+    }
+  }
+
+  function markVisibleMonth(playlists) {
+    if (sectionObserver) sectionObserver.disconnect();
+    const nav = document.getElementById("jump");
+    sectionObserver = new IntersectionObserver((entries) => {
+      const hit = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+      if (!hit) return;
+      for (const link of nav.querySelectorAll("a")) link.removeAttribute("aria-current");
+      const current = nav.querySelector('a[href="#' + CSS.escape(hit.target.id) + '"]');
+      if (current) current.setAttribute("aria-current", "true");
+    }, { rootMargin: "-15% 0px -70% 0px", threshold: 0 });
+    for (const playlist of playlists) {
+      const section = document.getElementById(anchorOf(playlist));
+      if (section) sectionObserver.observe(section);
+    }
+  }
+
   function render() {
     document.title = "Playlists";
+    const playlists = playlistsNewestFirst();
     main.replaceChildren();
-    for (const playlist of playlistsNewestFirst()) {
-      main.append(renderPlaylist(playlist));
-    }
+    for (const playlist of playlists) main.append(renderPlaylist(playlist));
+    renderJump(playlists);
+    markVisibleMonth(playlists);
   }
 
   function scrollToHash() {
@@ -119,7 +170,7 @@
 
   window.addEventListener("hashchange", scrollToHash);
 
-  fetch("revealed.json")
+  fetch("revealed.json?v=" + Date.now(), { cache: "no-store" })
     .then(response => response.json())
     .then(playlists => {
       window.PLAYLISTS = playlists;

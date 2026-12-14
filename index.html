@@ -4,15 +4,29 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Playlists</title>
-  <link rel="stylesheet" href="styles.css">
+  <script>
+    (function () {
+      var version = Date.now();
+      var link = document.createElement("link");
+      link.rel = "stylesheet";
+      link.href = "styles.css?v=" + version;
+      document.head.appendChild(link);
+      document.documentElement.dataset.assetVersion = String(version);
+    })();
+  </script>
 </head>
 <body>
   <div class="wrap">
     <header class="mast">
       <a class="mark" href="#">Playlists</a>
     </header>
+    <nav id="jump" class="jump" aria-label="Months" hidden></nav>
     <main id="main"></main>
   </div>
-  <script src="app.js"></script>
+  <script>
+    var script = document.createElement("script");
+    script.src = "app.js?v=" + (document.documentElement.dataset.assetVersion || Date.now());
+    document.body.appendChild(script);
+  </script>
 </body>
 </html>
