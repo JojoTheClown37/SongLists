@@ -1,0 +1,107 @@
+:root {
+  --paper: #f3efe4;
+  --ink: #1a1714;
+  --faint: #6d665c;
+  --rule: #ddd4c4;
+  --accent: #8f3d2c;
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--paper); }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+  font-size: 1.125rem;
+  line-height: 1.45;
+}
+
+.wrap {
+  max-width: 38rem;
+  margin: 0 auto;
+  padding: 3.25rem 1.25rem 5rem;
+}
+
+.mast { margin-bottom: 2rem; }
+
+.mark {
+  color: inherit;
+  font-family: "Segoe UI", sans-serif;
+  font-size: 0.78rem;
+  font-variant: small-caps;
+  letter-spacing: 0.16em;
+  text-decoration: none;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  color: var(--faint);
+  font-family: "Segoe UI", sans-serif;
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+.back:hover { color: var(--accent); }
+
+h1 {
+  margin: 0.15rem 0 0;
+  font-size: 2.4rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.meta {
+  margin: 0.35rem 0 0;
+  color: var(--faint);
+  font-family: "Segoe UI", sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.03em;
+}
+
+.list { margin: 0; padding: 0; list-style: none; }
+
+.playlist {
+  border-top: 1px solid var(--rule);
+}
+
+.playlist a {
+  display: block;
+  padding: 1.35rem 0 1.45rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.playlist h2 {
+  margin: 0.15rem 0 0;
+  font-size: 1.85rem;
+  font-weight: 500;
+}
+
+.playlist a:hover h2 { color: var(--accent); }
+
+.entry {
+  padding: 1.05rem 0 1.15rem;
+  border-top: 1px solid var(--rule);
+}
+
+.entry h2 {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 500;
+}
+
+.artist {
+  margin: 0.15rem 0 0;
+  color: var(--faint);
+}
+
+.empty {
+  margin: 1.5rem 0 0;
+  color: var(--faint);
+}
+
+.missing h1 { font-size: 1.8rem; }
