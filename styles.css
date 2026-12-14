@@ -33,10 +33,9 @@ body {
 
 .mark {
   color: inherit;
-  font-family: "Segoe UI", sans-serif;
-  font-size: 0.78rem;
-  font-variant: small-caps;
-  letter-spacing: 0.16em;
+  font-size: 2.15rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
   text-decoration: none;
 }
 
@@ -70,6 +69,8 @@ h1, h2, h3 { font-weight: 500; }
 .theme-october .artist,
 .theme-october .num { color: #e7b089; }
 
+.theme-october .entry h3 { color: #c9a6ff; }
+
 .theme-october .line { color: #f4e4d6; }
 
 .theme-october .entry { border-top-color: rgba(232, 140, 70, 0.32); }
@@ -89,7 +90,8 @@ h1, h2, h3 { font-weight: 500; }
 .theme-december .meta,
 .theme-december .artist { color: #3d6b62; }
 
-.theme-december .num { color: #a33b3b; }
+.theme-december .entry h3,
+.theme-december .num { color: #c8102e; }
 
 .theme-december .line { color: #1c3330; }
 
