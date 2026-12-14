@@ -1,5 +1,6 @@
 (function () {
   const main = document.getElementById("main");
+  window.PLAYLISTS = [];
 
   function songCount(n) {
     if (n === 0) return "No songs yet";
@@ -22,7 +23,7 @@
   }
 
   function entriesNewestFirst(entries) {
-    return entries.map((entry, index) => ({ entry, number: index + 1 }))
+    return entries.map((entry, index) => ({ entry, number: entry.day || index + 1 }))
       .sort((a, b) => b.number - a.number);
   }
 
@@ -116,7 +117,13 @@
     if (target) target.scrollIntoView();
   }
 
-  render();
-  scrollToHash();
   window.addEventListener("hashchange", scrollToHash);
+
+  fetch("revealed.json")
+    .then(response => response.json())
+    .then(playlists => {
+      window.PLAYLISTS = playlists;
+      render();
+      scrollToHash();
+    });
 })();

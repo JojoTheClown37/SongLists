@@ -1,6 +1,4 @@
-// Add a playlist by appending an object. A later date is shown higher on the home page.
-// Add a song at the end of that playlist's entries. The page shows the last song first.
-window.PLAYLISTS = [
+[
   {
     "id": "october",
     "anchor": "rocktober",
@@ -290,4 +288,4 @@ window.PLAYLISTS = [
       }
     ]
   }
-];
+]
