@@ -292,6 +292,13 @@
         "artist": "Jonas Brothers",
         "cover": "https://i.scdn.co/image/ab67616d0000b273e393950ed26cf61970d1e798",
         "line": "Make every day feel like it's Christmas, never wanna stop. Feelin' like the first thing on your wish list, right up at the top"
+      },
+      {
+        "day": 15,
+        "song": "The Christmas Waltz",
+        "artist": "Frank Sinatra",
+        "cover": "https://magnoliarecord.store/cdn/shop/products/jolly-cover.jpg?v=1636741471&width=1445",
+        "line": "It's that time of year. When the world falls in love. Every song you hear seems to say. Merry Christmas."
       }
     ]
   }
