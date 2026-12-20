@@ -238,6 +238,12 @@
     "id": "december",
     "title": "December",
     "date": "2026-12-01",
+    "links": [
+      {
+        "label": "YouTube Music",
+        "url": "https://music.youtube.com/playlist?list=PLPc8RUts_C1E"
+      }
+    ],
     "entries": [
       {
         "song": "It's Beginning to Look a Lot Like Christmas",
