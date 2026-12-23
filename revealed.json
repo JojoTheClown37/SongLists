@@ -398,6 +398,13 @@
         "artist": "Tom Lehrer",
         "cover": "https://i.scdn.co/image/ab67616d0000b273f6aab9ac23388de23f133a05",
         "line": "It doesn't matter how sincere it is, nor how heartfelt the spirit. Sentiment will not endear it. What's important is the price"
+      },
+      {
+        "day": 23,
+        "song": "Run Rudolph Run",
+        "artist": "Chuck Berry",
+        "cover": "https://images.genius.com/8ae2ef92adb72bd409b5b12f2c36c85a.600x600x1.jpg",
+        "line": "Said Santa to a boy, \"Child, what have you been longing for?\" \"All I want for Christmas is a Rock and Roll electric guitar\""
       }
     ]
   }
