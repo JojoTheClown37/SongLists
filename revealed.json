@@ -405,6 +405,13 @@
         "artist": "Chuck Berry",
         "cover": "https://images.genius.com/8ae2ef92adb72bd409b5b12f2c36c85a.600x600x1.jpg",
         "line": "Said Santa to a boy, \"Child, what have you been longing for?\" \"All I want for Christmas is a Rock and Roll electric guitar\""
+      },
+      {
+        "day": 24,
+        "song": "Snowman",
+        "artist": "Sia",
+        "cover": "https://i.scdn.co/image/ab67616d0000b273a75e532b61dac3ddafd022ef",
+        "line": "Let's go below zero and hide from the sun. I'll love you forever where we'll have some fun. Yes, let's hit the North Pole"
       }
     ]
   }
