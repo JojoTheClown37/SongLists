@@ -447,6 +447,13 @@
         "artist": "The Killers",
         "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSsndKjYjhR4IQgQjZ4iI0oqq5yTX-_nkaZ8cOeitQnUw&s=10",
         "line": "Well, the party's over, kid, because I, because I got a bullet in my gun. A bullet in your what? Santa's got a bullet in his gun"
+      },
+      {
+        "day": 30,
+        "song": "Christmas Dirtbag",
+        "artist": "Wheatus",
+        "cover": "https://i.scdn.co/image/ab67616d0000b2737feead20813501544d070926",
+        "line": "Lo and behold, I see coming down the chimney a bright red suit and reindeer to boot. Could Santa Claus know who I am?"
       }
     ]
   }
