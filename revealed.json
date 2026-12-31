@@ -454,6 +454,13 @@
         "artist": "Wheatus",
         "cover": "https://i.scdn.co/image/ab67616d0000b2737feead20813501544d070926",
         "line": "Lo and behold, I see coming down the chimney a bright red suit and reindeer to boot. Could Santa Claus know who I am?"
+      },
+      {
+        "day": 31,
+        "song": "Jesus Christmas",
+        "artist": "Johnny Foreigner",
+        "cover": "https://t2.genius.com/unsafe/344x344/https%3A%2F%2Fimages.genius.com%2F393b4d525e139e3be505cc267c50c3dd.1000x1000x1.jpg",
+        "line": "How the year slipped so fast. Let the bells ring and the band sing. Let's give this an ending. I just want Christmas to last."
       }
     ]
   }
