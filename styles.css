@@ -128,7 +128,8 @@ h1, h2, h3 { font-weight: 500; }
 
 .theme-october .entry { border-top-color: rgba(232, 140, 70, 0.32); }
 
-.theme-october .links a { color: #f0a05a; }
+.theme-october .links a,
+.theme-october .song-links a { color: #f0a05a; }
 
 .theme-october .cover-missing { background: #3a2844; }
 
@@ -150,7 +151,8 @@ h1, h2, h3 { font-weight: 500; }
 
 .theme-december .entry { border-top-color: rgba(46, 120, 100, 0.28); }
 
-.theme-december .links a { color: #9d2f36; }
+.theme-december .links a,
+.theme-december .song-links a { color: #9d2f36; }
 
 .theme-february {
   background:
@@ -164,7 +166,8 @@ h1, h2, h3 { font-weight: 500; }
 .theme-february .artist { color: #a85a78; }
 
 .theme-february .num,
-.theme-february .links a { color: #c43b6e; }
+.theme-february .links a,
+.theme-february .song-links a { color: #c43b6e; }
 
 .theme-february .entry { border-top-color: rgba(196, 90, 130, 0.3); }
 
@@ -233,6 +236,14 @@ h1, h2, h3 { font-weight: 500; }
 }
 
 .links a { color: var(--accent); }
+
+.song-links {
+  margin: 0.45rem 0 0;
+  font-family: "Segoe UI", sans-serif;
+  font-size: 0.78rem;
+}
+
+.song-links a { color: var(--accent); }
 
 .empty {
   margin: 1.5rem 0 0;

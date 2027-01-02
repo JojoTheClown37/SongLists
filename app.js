@@ -53,6 +53,8 @@
     text.append(el("h3", null, entry.song || "Untitled"));
     if (entry.artist) text.append(el("p", "artist", entry.artist));
     if (entry.line) text.append(el("p", "line", entry.line));
+    const songLinks = renderSongLinks(entry);
+    if (songLinks) text.append(songLinks);
     if (entry.cover) {
       const img = document.createElement("img");
       img.className = "cover";
@@ -71,6 +73,25 @@
     }
     item.append(text);
     return item;
+  }
+
+  function renderSongLinks(entry) {
+    const choices = [
+      entry.youtube ? { label: "YouTube Music", url: entry.youtube } : null,
+      entry.spotify ? { label: "Spotify", url: entry.spotify } : null
+    ].filter(Boolean);
+    if (!choices.length) return null;
+    const links = el("p", "song-links");
+    choices.forEach((choice, index) => {
+      if (index) links.append(document.createTextNode(" · "));
+      const anchor = document.createElement("a");
+      anchor.href = choice.url;
+      anchor.textContent = choice.label;
+      anchor.target = "_blank";
+      anchor.rel = "noopener noreferrer";
+      links.append(anchor);
+    });
+    return links;
   }
 
   function renderLinks(playlist) {
